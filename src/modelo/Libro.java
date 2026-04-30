@@ -67,7 +67,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return titulo + ";" + String.join(",", autores) + ";" + precio + ";" + cantidadEnInventario;
+        return titulo + ";" + String.join(",", autores) + ";" + precio + ";" + cantidadEnInventario + ";" + isbn;
     }
 
     @Override

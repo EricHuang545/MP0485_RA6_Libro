@@ -69,8 +69,8 @@ public class FicheroLibros {
 
             while ((linea = br.readLine()) != null) {
                 String[] partes = linea.split(";");
-                Libro libro = new Libro(partes[1], Double.parseDouble(partes[3]), Integer.parseInt(partes[4]), partes[0]);
-                inventario.put(partes[0], libro);
+                Libro libro = new Libro(partes[0], Double.parseDouble(partes[2]), Integer.parseInt(partes[3]), partes[4]);
+                inventario.put(partes[4], libro);
             }
 
         } catch (IOException e) {
