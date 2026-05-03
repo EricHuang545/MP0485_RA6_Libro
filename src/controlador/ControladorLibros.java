@@ -27,41 +27,43 @@ public class ControladorLibros {
         fl.crearFichero();
         inventarioLibros = fl.cargar();
     }
-    
-    public static void agregar(String isbn, Libro libro) throws LibroException{
+
+    public static void agregar(String isbn, Libro libro) throws LibroException {
         Libro l = buscar(libro.getTitulo());
-        
-        if(l != null){
+
+        if (l != null) {
             throw new LibroException("El libro con titulo " + l.getTitulo() + " ya existe");
         }
-        
-        inventarioLibros.put(isbn, l);
+
+        inventarioLibros.put(isbn, libro);
     }
-    
-    public static Libro buscar(String titulo){
+
+    public static Libro buscar(String titulo) {
         Iterator it = inventarioLibros.keySet().iterator();
-        while(it.hasNext()){
+        while (it.hasNext()) {
             String key = (String) it.next();
-            if(inventarioLibros.get(key).getTitulo().equals(titulo)){
+            if (inventarioLibros.get(key).getTitulo().equals(titulo)) {
                 return inventarioLibros.get(key);
             }
         }
         return null;
     }
-    
-    public static void eliminar(String titulo) throws LibroException{
+
+    public static void eliminar(String titulo) throws LibroException {
         Libro l = buscar(titulo);
-        
-        if(l == null){
+
+        if (l == null) {
             throw new LibroException("El libro con titulo " + titulo + " no existe");
         }
-        
+
         inventarioLibros.remove(l.getIsbn());
     }
-    
-    public static void actualizar(String titulo, double precio, int cantidad){
+
+    public static void actualizar(String titulo, double precio, int cantidad) throws LibroException {
         Libro l = buscar(titulo);
-        
+        if (l == null) {
+            throw new LibroException("El libro con titulo " + titulo + " no existe");
+        }
         inventarioLibros.get(l.getIsbn()).setPrecio(precio);
         inventarioLibros.get(l.getIsbn()).setCantidadEnInventario(cantidad);
     }
