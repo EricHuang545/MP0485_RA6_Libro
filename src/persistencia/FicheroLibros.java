@@ -25,7 +25,7 @@ public class FicheroLibros {
     private static String ruta = System.getProperty("user.dir");
     private static String separador = File.separator;
     private static File carpeta = new File(ruta + separador + "data");
-    private static File archivo = new File(ruta + separador + "data" + separador + "libros");
+    private static File archivo = new File(ruta + separador + "data" + separador + "libros.txt");
 
     public static void crearFichero() {
         try {
