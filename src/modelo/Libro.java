@@ -12,6 +12,7 @@ import java.util.Objects;
  * @author 芒果
  */
 public class Libro {
+
     private String titulo;
     private ArrayList<String> autores;
     private double precio;
@@ -67,7 +68,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return titulo + ";" + String.join(",", autores) + ";" + precio + ";" + cantidadEnInventario + ";" + isbn;
+        return titulo + ";" + precio + ";" + cantidadEnInventario + ";" + isbn;
     }
 
     @Override
@@ -91,6 +92,5 @@ public class Libro {
         final Libro other = (Libro) obj;
         return Objects.equals(this.titulo, other.titulo);
     }
-    
-    
+
 }
