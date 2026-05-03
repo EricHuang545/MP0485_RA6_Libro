@@ -61,9 +61,7 @@ public class ControladorLibros {
 
     public static void actualizar(String titulo, double precio, int cantidad) throws LibroException {
         Libro l = buscar(titulo);
-        if (l == null) {
-            throw new LibroException("El libro con titulo " + titulo + " no existe");
-        }
+
         inventarioLibros.get(l.getIsbn()).setPrecio(precio);
         inventarioLibros.get(l.getIsbn()).setCantidadEnInventario(cantidad);
     }

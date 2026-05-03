@@ -109,6 +109,7 @@ public class VentanaEliminar extends javax.swing.JDialog {
             try{
                 controlador.eliminar(titulo);
                 JOptionPane.showMessageDialog(this, "Eliminado correctamente", "Eliminar", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                this.dispose();
             } catch(LibroException e){
                 JOptionPane.showMessageDialog(this, e.getMessage(), "Eliminar", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
