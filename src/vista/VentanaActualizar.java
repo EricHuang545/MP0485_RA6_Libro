@@ -8,6 +8,7 @@ import controlador.ControladorLibros;
 import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 import modelo.Libro;
+import modelo.LibroException;
 
 /**
  *
@@ -123,9 +124,14 @@ public class VentanaActualizar extends javax.swing.JDialog {
         if(precio <= 0){
             JOptionPane.showMessageDialog(this, "El precio tiene que ser mayo de 0", "Actualizar", javax.swing.JOptionPane.WARNING_MESSAGE);
         } else {
-            controlador.actualizar(titulo, precio, cantidad);
-            JOptionPane.showMessageDialog(this, "Actualizado correctamente", "Actualizar", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            this.dispose();
+            try{
+                controlador.actualizar(titulo, precio, cantidad);
+                JOptionPane.showMessageDialog(this, "Actualizado correctamente", "Actualizar", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                this.dispose();
+            } catch(LibroException le){
+                JOptionPane.showMessageDialog(rootPane, le);
+            }
+            
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
