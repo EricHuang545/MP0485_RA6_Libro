@@ -8,13 +8,14 @@ import controlador.ControladorLibros;
 import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 import modelo.Libro;
+import modelo.LibroException;
 
 /**
  *
  * @author 芒果
  */
 public class VentanaActualizar extends javax.swing.JDialog {
-
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaActualizar.class.getName());
     private ControladorLibros controlador = new ControladorLibros();
     private String titulo;
@@ -120,12 +121,17 @@ public class VentanaActualizar extends javax.swing.JDialog {
         double precio = (double) jSpinner1.getValue();
         int cantidad = (int) jSpinner2.getValue();
         
-        if(precio <= 0){
+        if (precio <= 0) {
             JOptionPane.showMessageDialog(this, "El precio tiene que ser mayo de 0", "Actualizar", javax.swing.JOptionPane.WARNING_MESSAGE);
         } else {
-            controlador.actualizar(titulo, precio, cantidad);
-            JOptionPane.showMessageDialog(this, "Actualizado correctamente", "Actualizar", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            this.dispose();
+            try {
+                controlador.actualizar(titulo, precio, cantidad);
+                JOptionPane.showMessageDialog(this, "Actualizado correctamente", "Actualizar", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                this.dispose();
+            } catch (LibroException le) {
+                JOptionPane.showMessageDialog(rootPane, le);
+            }
+            
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 

@@ -65,4 +65,8 @@ public class ControladorLibros {
         inventarioLibros.get(l.getIsbn()).setPrecio(precio);
         inventarioLibros.get(l.getIsbn()).setCantidadEnInventario(cantidad);
     }
+    
+    public static void saludar(){
+        System.out.println("Hola");
+    }
 }
